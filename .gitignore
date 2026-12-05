@@ -1,0 +1,39 @@
+# Java / Spring Boot
+target/
+*.class
+*.jar
+
+# Node.js / React / Next.js
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Logging
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sensitive files
+*.pem
+*.key
+
+eLearningMicroServicesProject
+iamandroid_lms_frontend

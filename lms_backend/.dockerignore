@@ -1,0 +1,17 @@
+target/
+.git/
+.gitignore
+.idea/
+*.iml
+.env
+.env.docker
+.env.docker.example
+monitoring/
+postman/
+docs/
+compose.yml
+Readme.md
+HELP.md
+mvnw
+mvnw.cmd
+.mvn/

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #008cff;
+  --color-background: #121212;
+  --color-surface: #1e1e1e;
+  --color-surface-hover: #292929;
+  --color-border: #333333;
+  --color-foreground: #f5f5f5;
+  --color-muted: #a3a3a3;
+
+  --spacing-header: 64px;
+  --spacing-sidebar: 64px;
+}
+html{
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-background text-foreground;
+}
