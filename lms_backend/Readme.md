@@ -1,5 +1,7 @@
 # LMS Backend
 
+[AI-DLC handbook](aidlc/README.md) · [Animated data flow explorer](aidlc/flow/index.html)
+
 Spring Boot API for the LMS, running with PostgreSQL (pgvector), Prometheus and Grafana.
 
 ## Run everything with Docker
@@ -20,6 +22,11 @@ Prerequisites: Docker Desktop and a local `.env.docker`.
    ```powershell
    [Environment]::GetEnvironmentVariable('JWT_SECRET','Machine')
    ```
+
+   Social sign-in additionally reads `GOOGLE_CLIENT_ID`, `GITHUB_CLIENT_ID`
+   and `GITHUB_CLIENT_SECRET` from the same Windows environment variables.
+   `GOOGLE_CLIENT_SECRET` is not needed by the backend because the Google
+   popup sends an ID token that is verified against Google's public keys.
 
 3. Make sure nothing else is using port `8080` (for example, stop the
    IDE-run backend first).
@@ -43,6 +50,36 @@ Prerequisites: Docker Desktop and a local `.env.docker`.
 
 The API connects to PostgreSQL at `postgres:5432` inside the compose network,
 and Prometheus scrapes `lms-backend:8080/actuator/prometheus`.
+
+## Social sign-in setup
+
+Google and GitHub credentials are read from Windows environment variables and
+are never stored in the repository. The backend verifies the provider response
+and then issues the same access + refresh token pair as a password login.
+
+### Google (popup / One Tap)
+
+1. In Google Cloud Console, create an OAuth 2.0 Client ID of type
+   **Web application**.
+2. Add the frontend origin under **Authorized JavaScript origins**:
+   `http://localhost:3001` (also add `http://localhost:3000` if you use it).
+3. Set `GOOGLE_CLIENT_ID` in your Windows environment variables. The backend
+   verifies the Google ID token against Google's public keys, so
+   `GOOGLE_CLIENT_SECRET` is not used.
+4. The frontend posts the ID token to `POST /api/v1/auth/oauth/google`.
+
+### GitHub (OAuth App)
+
+1. Create a GitHub **OAuth App**.
+2. Set **Authorization callback URL** to
+   `http://localhost:3001/api/auth/github/callback`.
+3. Set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in your Windows
+   environment variables. The frontend only needs `GITHUB_CLIENT_ID`.
+4. Requested scopes: `read:user user:email`. The backend requires a primary,
+   verified email from `GET /user/emails`.
+
+New social accounts are created with the `TRAINEE` role. If the verified email
+already belongs to an account, the sign-in is linked to that account.
 
 ## Services
 

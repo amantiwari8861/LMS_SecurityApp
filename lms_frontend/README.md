@@ -2,6 +2,8 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+For a walkthrough of how this frontend talks to Spring Boot, open the [animated LMS data flow explorer](../lms_backend/aidlc/flow/index.html) in a browser or read the [AI-DLC handbook](../lms_backend/aidlc/README.md).
+
 First, run the development server:
 
 ```bash

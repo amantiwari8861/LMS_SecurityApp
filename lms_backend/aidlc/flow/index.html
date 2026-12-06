@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS · Data flow explorer</title><link rel="stylesheet" href="style.css">
+<script src="flows.js" defer></script><script src="player.js" defer></script>
+</head>
+<body>
+<header><span class="brand">LMS</span> Engineering handbook</header>
+<main>
+<h1>Data flow explorer</h1>
+<p class="intro">Follow a request from the learner’s screen to the service that handles it. Select a flow to inspect each exchange.</p>
+<label for="scenario">Request flow</label><select id="scenario"></select>
+<section class="panel" aria-label="Sequence diagram">
+<h2 id="title"></h2><p id="summary"></p>
+<div class="viewport" tabindex="0" aria-label="Scrollable sequence diagram"><svg id="diagram" role="img" aria-labelledby="title summary"></svg></div>
+<div class="controls"><button id="play">Play</button><button id="prev">Previous</button><button id="next">Next</button><span id="position"></span></div>
+</section>
+<section aria-label="Step detail" aria-live="polite"><h2 id="current"></h2><p id="detail"></p></section>
+<noscript>Enable JavaScript to choose a flow and play its sequence.</noscript>
+</main></body></html>
